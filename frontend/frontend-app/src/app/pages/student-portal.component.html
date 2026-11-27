@@ -1,0 +1,713 @@
+<div class="portal">
+
+  <aside class="sidebar" [class.open]="sidebarOpen">
+
+    <div class="logo">
+      SLCMS
+      <span>STUDENT PORTAL</span>
+    </div>
+
+    <div class="menu-label">WORKSPACE</div>
+
+    <nav>
+
+      <button *ngFor="let item of menuItems" [class.active]="activePage === item.id" (click)="navigate(item.id)">
+
+        <span>{{ item.icon }}</span>
+        {{ item.label }}
+
+      </button>
+
+      <button (click)="openChangePassword()">
+        🔒 Change Password
+      </button>
+
+    </nav>
+
+    <button class="logout" (click)="logout()">
+      Logout
+    </button>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <button class="menu-toggle" aria-label="Toggle menu" (click)="toggleSidebar()">
+        ☰
+      </button>
+
+      <div class="header-title">
+        {{ pageTitle }}
+      </div>
+
+      <button class="refresh-btn" (click)="loadProfile()">
+        ↻ Refresh
+      </button>
+
+      <div class="user-info">
+        <div class="avatar">
+          {{ student?.name?.charAt(0) || 'S' }}
+        </div>
+        <div>
+          <strong>{{ student?.name || 'Student' }}</strong>
+          <small>Student Account</small>
+        </div>
+      </div>
+
+    </header>
+
+    <div class="content">
+
+      <div *ngIf="loading" class="panel">
+        Loading academic dashboard...
+      </div>
+
+      <div *ngIf="error" class="error-panel">
+        <p>{{ error }}</p>
+        <button (click)="loadProfile()">Try Again</button>
+      </div>
+
+      <ng-container *ngIf="!loading && dashboard as d">
+
+        <!-- DASHBOARD -->
+
+        <section *ngIf="activePage === 'dashboard'">
+
+          <div class="welcome-banner">
+            <span>ACADEMIC OVERVIEW</span>
+            <h1>Welcome, {{ d.student.name }}!</h1>
+            <p>Track your academic journey and stay updated.</p>
+          </div>
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <div class="stat-icon blue">▤</div>
+              <p>Attendance</p>
+              <h2>
+                {{ d.summary.attendancePercentage === null
+                ? 'N/A'
+                : d.summary.attendancePercentage + '%' }}
+              </h2>
+              <small>Overall attendance</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">◇</div>
+              <p>Academic GPA</p>
+              <h2>{{ d.summary.gpa }}</h2>
+              <small>Academic performance</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple">▦</div>
+              <p>Semester</p>
+              <h2>{{ d.student.currentSemester }}</h2>
+              <small>Current semester</small>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orange">₹</div>
+              <p>Pending Fees</p>
+              <h2>₹{{ d.summary.pendingFees | number }}</h2>
+              <small>Outstanding amount</small>
+            </div>
+
+          </div>
+
+          <div class="details-grid">
+
+            <div class="panel">
+
+              <h3>Subject-wise Attendance</h3>
+
+              <p *ngIf="!d.subjectAttendance.length" class="empty">
+                No attendance records available.
+              </p>
+
+              <div class="subject-row" *ngFor="let item of d.subjectAttendance">
+
+                <div class="detail-row">
+                  <span>{{ item.subject }}</span>
+                  <strong>{{ item.percentage }}%</strong>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-fill" [class.low]="item.percentage < 75" [style.width.%]="item.percentage">
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="panel">
+
+              <h3>Semester Performance</h3>
+
+              <p class="muted">
+                Average recorded grade points
+              </p>
+
+              <p *ngIf="!d.performance.length" class="empty">
+                No examination results available.
+              </p>
+
+              <div class="chart" *ngIf="d.performance.length">
+
+                <div class="chart-column" *ngFor="let item of d.performance">
+
+                  <strong>{{ item.gpa }}</strong>
+
+                  <div class="bar-track">
+                    <div class="chart-bar" [style.height.%]="getGpaHeight(item.gpa)">
+                    </div>
+                  </div>
+
+                  <small>Sem {{ item.semester }}</small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <h3>Recent Announcements</h3>
+
+            <p class="empty" *ngIf="!d.announcements.length">
+              No announcements available.
+            </p>
+
+            <div class="notice-item" *ngFor="let item of d.announcements | slice:0:3">
+
+              <strong>{{ item.title }}</strong>
+
+              <p>{{ item.content || item.message }}</p>
+
+              <small>
+                {{ item.createdAt | date:'mediumDate' }}
+              </small>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- PROFILE -->
+
+        <section *ngIf="activePage === 'profile'">
+
+          <div class="panel profile-card">
+
+            <div class="large-avatar">
+              {{ d.student.name.charAt(0) }}
+            </div>
+
+            <h2>{{ d.student.name }}</h2>
+            <p class="muted">{{ d.student.email }}</p>
+
+            <div class="profile-grid">
+
+              <div>
+                <label>Enrollment Number</label>
+                <strong>{{ d.student.studentId }}</strong>
+              </div>
+
+              <div>
+                <label>Department</label>
+                <strong>{{ d.student.department }}</strong>
+              </div>
+
+              <div>
+                <label>Semester</label>
+                <strong>{{ d.student.currentSemester }}</strong>
+              </div>
+
+              <div>
+                <label>Lifecycle Stage</label>
+                <strong>{{ d.student.lifecycleStage }}</strong>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ATTENDANCE -->
+
+        <section *ngIf="activePage === 'attendance'">
+
+          <h1>My Attendance</h1>
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <p>Total Classes</p>
+              <h2>{{ d.summary.totalClasses }}</h2>
+            </div>
+
+            <div class="stat-card">
+              <p>Present</p>
+              <h2>{{ d.summary.presentClasses }}</h2>
+            </div>
+
+            <div class="stat-card">
+              <p>Other Attendance Records</p>
+              <h2>
+                {{ d.summary.totalClasses -
+                d.summary.presentClasses }}
+              </h2>
+            </div>
+
+            <div class="stat-card">
+              <p>Attendance Percentage</p>
+              <h2>
+                {{ d.summary.attendancePercentage === null
+                ? 'N/A'
+                : d.summary.attendancePercentage + '%' }}
+              </h2>
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <h3>Subject-wise Attendance</h3>
+
+            <p class="empty" *ngIf="!d.subjectAttendance.length">
+              No subject records available.
+            </p>
+
+            <div class="subject-row" *ngFor="let item of d.subjectAttendance">
+
+              <div class="detail-row">
+                <strong>{{ item.subject }}</strong>
+                <span>
+                  {{ item.present }}/{{ item.total }}
+                  ({{ item.percentage }}%)
+                </span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" [class.low]="item.percentage < 75" [style.width.%]="item.percentage">
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <h3>Attendance History</h3>
+
+            <p class="empty" *ngIf="!d.attendance.length">
+              No attendance history available.
+            </p>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  <tr *ngFor="let item of d.attendance">
+
+                    <td>{{ item.subject }}</td>
+
+                    <td>{{ item.date | date:'mediumDate' }}</td>
+
+                    <td>
+                      <span class="status" [class.positive]="item.status === 'Present'"
+                        [class.negative]="item.status === 'Absent'">
+                        {{ item.status }}
+                      </span>
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- MARKS -->
+
+        <section *ngIf="activePage === 'academics'">
+
+          <h1>Results & Grades</h1>
+
+          <div class="panel">
+
+            <h3>Subject-wise Marks</h3>
+
+            <p class="empty" *ngIf="!d.marks.length">
+              No marks have been uploaded.
+            </p>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Subject</th>
+                    <th>Marks Obtained</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let item of d.marks">
+                    <td>{{ item.subject }}</td>
+                    <td>{{ item.marks }}</td>
+                  </tr>
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- EXAM RESULTS -->
+
+        <section *ngIf="activePage === 'exams'">
+
+          <h1>Examination Results</h1>
+
+          <div class="panel">
+
+            <p class="empty" *ngIf="!d.exams.length">
+              No examination results available.
+            </p>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Course Code</th>
+                    <th>Semester</th>
+                    <th>Grade</th>
+                    <th>Grade Points</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  <tr *ngFor="let item of d.exams">
+                    <td>{{ item.courseCode }}</td>
+                    <td>{{ item.semester }}</td>
+                    <td>{{ item.grade }}</td>
+                    <td>{{ item.gradePoints }}</td>
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- FEES -->
+
+        <section *ngIf="activePage === 'fees'">
+
+          <h1>Fee Details</h1>
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <p>Total Fees</p>
+              <h2>₹{{ d.summary.totalFees | number }}</h2>
+            </div>
+
+            <div class="stat-card">
+              <p>Paid Fees</p>
+              <h2>₹{{ d.summary.paidFees | number }}</h2>
+            </div>
+
+            <div class="stat-card">
+              <p>Pending Fees</p>
+              <h2>₹{{ d.summary.pendingFees | number }}</h2>
+            </div>
+
+          </div>
+
+          <div class="panel">
+
+            <h3>Payment Progress</h3>
+
+            <div class="progress-track">
+              <div class="progress-fill" [style.width.%]="feeProgress">
+              </div>
+            </div>
+
+            <p>{{ feeProgress | number:'1.0-1' }}% Paid</p>
+
+          </div>
+
+          <div class="panel">
+
+            <h3>Fee Records</h3>
+
+            <p class="empty" *ngIf="!d.fees.length">
+              No fee records available.
+            </p>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Fee Type</th>
+                    <th>Amount</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  <tr *ngFor="let item of d.fees">
+
+                    <td>{{ item.feeType }}</td>
+                    <td>₹{{ item.netAmount | number }}</td>
+                    <td>{{ item.dueDate | date:'mediumDate' }}</td>
+
+                    <td>
+                      <span class="status" [class.positive]="item.status === 'Paid'"
+                        [class.negative]="item.status === 'Overdue'">
+                        {{ item.status }}
+                      </span>
+                    </td>
+
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+
+        <section *ngIf="activePage === 'announcements'">
+
+          <h1>University Announcements</h1>
+
+          <div class="panel" *ngIf="!d.announcements.length">
+            No announcements available.
+          </div>
+
+          <div class="panel" *ngFor="let item of d.announcements">
+
+            <span class="status">{{ item.type }}</span>
+
+            <h3>{{ item.title }}</h3>
+
+            <p>{{ item.content || item.message }}</p>
+
+            <small class="muted">
+              {{ item.createdAt | date:'mediumDate' }}
+            </small>
+
+          </div>
+
+        </section>
+
+        <!-- EXAM TIMETABLE -->
+
+        <section *ngIf="activePage === 'timetable'">
+
+          <div class="timetable-header">
+
+            <div>
+              <h1>Examination Timetable</h1>
+              <p class="muted">
+                {{ d.student.department }} |
+                Semester {{ d.student.currentSemester }}
+              </p>
+            </div>
+
+            <button class="refresh-btn" (click)="loadExamSchedule()">
+              Refresh
+            </button>
+
+          </div>
+
+          <div class="panel" *ngIf="scheduleLoading">
+            Loading examination timetable...
+          </div>
+
+          <div class="error-panel" *ngIf="scheduleError">
+            {{ scheduleError }}
+          </div>
+
+          <div class="panel" *ngIf="!scheduleLoading &&
+              !scheduleError &&
+              !examSchedules.length">
+
+            No examinations have been scheduled
+            for your department and semester.
+
+          </div>
+
+          <div class="exam-card" *ngFor="let exam of examSchedules">
+
+            <div class="exam-date">
+
+              <strong>
+                {{ exam.examDate | date:'dd':'UTC' }}
+              </strong>
+
+              <span>
+                {{ exam.examDate | date:'MMM':'UTC' }}
+              </span>
+
+              <small>
+                {{ exam.examDate | date:'yyyy':'UTC' }}
+              </small>
+
+            </div>
+
+            <div class="exam-details">
+
+              <span class="status">
+                {{ exam.examType }}
+              </span>
+
+              <h2>{{ exam.subject }}</h2>
+
+              <p class="muted">
+                {{ exam.courseCode }}
+              </p>
+
+              <div class="exam-meta">
+
+                <span>
+                  🕒 {{ exam.startTime }} - {{ exam.endTime }}
+                </span>
+
+                <span>
+                  📍 {{ exam.room }}
+                </span>
+
+              </div>
+
+              <div class="exam-instructions" *ngIf="exam.instructions">
+
+                <strong>Instructions:</strong>
+
+                <p>{{ exam.instructions }}</p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- PLACEMENTS -->
+
+        <section *ngIf="activePage === 'placements'">
+
+          <h1>My Placements</h1>
+
+          <div class="panel">
+
+            <h3>Placement Eligibility</h3>
+
+            <span class="status" [class.positive]="d.student.placementEligible">
+
+              {{ d.student.placementEligible
+              ? 'Eligible'
+              : 'Not Eligible' }}
+
+            </span>
+
+          </div>
+
+          <div class="panel">
+
+            <h3>My Applications</h3>
+
+            <p class="empty" *ngIf="!d.placements.length">
+              No placement applications available.
+            </p>
+
+            <div class="table-wrap">
+
+              <table>
+
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Type</th>
+                    <th>CTC (LPA)</th>
+                    <th>Monthly Stipend</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  <tr *ngFor="let item of d.placements">
+                    <td>{{ item.companyName }}</td>
+                    <td>{{ item.type }}</td>
+                    <td>{{ item.ctc }}</td>
+                    <td>₹{{ item.stipend | number }}</td>
+                    <td>{{ item.status }}</td>
+                  </tr>
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </ng-container>
+
+    </div>
+
+  </main>
+
+</div>

@@ -1,0 +1,448 @@
+
+<div class="account-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Student Account Management</h1>
+      <p>Create and manage student login credentials</p>
+    </div>
+  </header>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <span>Total Accounts</span>
+      <h2>{{ accounts.length }}</h2>
+    </div>
+
+    <div class="stat-card active-card">
+      <span>Active Accounts</span>
+      <h2>{{ activeCount }}</h2>
+    </div>
+
+    <div class="stat-card inactive-card">
+      <span>Inactive Accounts</span>
+      <h2>{{ inactiveCount }}</h2>
+    </div>
+
+  </div>
+
+  <div class="tabs">
+
+    <button
+      [class.selected]="activeTab === 'create'"
+      [disabled]="busy"
+      (click)="changeTab('create')">
+      Add New Student
+    </button>
+
+    <button
+      [class.selected]="activeTab === 'link'"
+      [disabled]="busy"
+      (click)="changeTab('link')">
+      Link Existing Student
+    </button>
+
+    <button
+      [class.selected]="activeTab === 'manage'"
+      [disabled]="busy"
+      (click)="changeTab('manage')">
+      Manage Accounts
+    </button>
+
+  </div>
+
+  <div class="alert success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="alert error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+
+  <!-- CREATE NEW STUDENT -->
+
+  <section class="panel" *ngIf="activeTab === 'create'">
+
+    <h2>Student Information</h2>
+
+    <form (ngSubmit)="createStudent()">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="studentId">Student ID *</label>
+          <input
+            id="studentId"
+            name="studentId"
+            [(ngModel)]="form.studentId"
+            placeholder="Enter enrollment number"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input
+            id="name"
+            name="name"
+            [(ngModel)]="form.name"
+            placeholder="Enter student name"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="form.email"
+            placeholder="student@example.com"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="department">Department</label>
+          <select
+            id="department"
+            name="department"
+            [(ngModel)]="form.department">
+
+            <option
+              *ngFor="let department of departments"
+              [value]="department">
+              {{ department }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="semester">Current Semester</label>
+          <select
+            id="semester"
+            name="semester"
+            [(ngModel)]="form.currentSemester">
+
+            <option
+              *ngFor="let semester of semesters"
+              [ngValue]="semester">
+              Semester {{ semester }}
+            </option>
+
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lifecycle">Lifecycle Stage</label>
+          <select
+            id="lifecycle"
+            name="lifecycle"
+            [(ngModel)]="form.lifecycleStage">
+
+            <option value="APPLICANT">Applicant</option>
+            <option value="ENROLLED">Enrolled</option>
+            <option value="ACADEMICS">Academics</option>
+            <option value="GRADUATION_ELIGIBLE">
+              Graduation Eligible
+            </option>
+            <option value="ALUMNI">Alumni</option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <div class="section-divider"></div>
+
+      <h2>Login Credentials</h2>
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="password">Password *</label>
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="form.password"
+            placeholder="Minimum 12 characters"
+            autocomplete="new-password"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">
+            Confirm Password *
+          </label>
+          <input
+            id="confirmPassword"
+            [type]="showPassword ? 'text' : 'password'"
+            name="confirmPassword"
+            [(ngModel)]="confirmPassword"
+            placeholder="Confirm password"
+            autocomplete="new-password"
+            required>
+        </div>
+
+      </div>
+
+      <label class="checkbox-row">
+        <input
+          type="checkbox"
+          name="showPassword"
+          [(ngModel)]="showPassword">
+        Show Password
+      </label>
+
+      <div class="info-box">
+        A student record and login account will be created
+        and linked automatically.
+      </div>
+
+      <button
+        class="primary-btn"
+        type="submit"
+        [disabled]="busy">
+
+        {{ busy
+          ? 'Creating Account...'
+          : 'Save Student & Create Account' }}
+
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- LINK EXISTING STUDENT -->
+
+  <section class="panel" *ngIf="activeTab === 'link'">
+
+    <h2>Link Existing Student</h2>
+
+    <p class="description">
+      Create login credentials for a student already
+      available in Student Records.
+    </p>
+
+    <form (ngSubmit)="linkExistingStudent()">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="linkId">Student ID</label>
+          <input
+            id="linkId"
+            name="linkStudentId"
+            [(ngModel)]="linkStudentId"
+            placeholder="Enter existing student ID"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="linkPassword">Login Password</label>
+          <input
+            id="linkPassword"
+            type="password"
+            name="linkPassword"
+            [(ngModel)]="linkPassword"
+            placeholder="Minimum 12 characters"
+            autocomplete="new-password"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="linkConfirm">Confirm Password</label>
+          <input
+            id="linkConfirm"
+            type="password"
+            name="linkConfirmPassword"
+            [(ngModel)]="linkConfirmPassword"
+            autocomplete="new-password"
+            required>
+        </div>
+
+      </div>
+
+      <button
+        class="primary-btn"
+        type="submit"
+        [disabled]="busy">
+
+        {{ busy ? 'Linking...' : 'Create Login Account' }}
+
+      </button>
+
+    </form>
+
+  </section>
+
+
+  <!-- MANAGE ACCOUNTS -->
+
+  <section class="panel" *ngIf="activeTab === 'manage'">
+
+    <div class="table-header">
+
+      <h2>Student Accounts</h2>
+
+      <input
+        class="search-input"
+        [(ngModel)]="searchText"
+        placeholder="Search student..."
+        aria-label="Search student accounts">
+
+    </div>
+
+    <p *ngIf="loading">Loading accounts...</p>
+
+    <div class="table-wrapper" *ngIf="!loading">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let account of filteredAccounts">
+
+            <td>{{ account.studentId || 'Not Linked' }}</td>
+            <td>{{ account.name }}</td>
+            <td>{{ account.email }}</td>
+
+            <td>
+              <span
+                class="status"
+                [class.active]="account.isActive !== false"
+                [class.inactive]="account.isActive === false">
+
+                {{ account.isActive === false
+                  ? 'Inactive'
+                  : 'Active' }}
+
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  class="reset-btn"
+                  [disabled]="busy"
+                  (click)="openReset(account)">
+                  Reset Password
+                </button>
+
+                <button
+                  [class.activate-btn]="account.isActive === false"
+                  [class.deactivate-btn]="account.isActive !== false"
+                  [disabled]="busy"
+                  (click)="toggleStatus(account)">
+
+                  {{ account.isActive === false
+                    ? 'Activate'
+                    : 'Deactivate' }}
+
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredAccounts.length === 0">
+            <td colspan="5" class="empty-state">
+              No student accounts found
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+
+  <!-- PASSWORD RESET MODAL -->
+
+  <div class="modal-overlay" *ngIf="selectedAccount">
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resetTitle">
+
+      <h2 id="resetTitle">Reset Student Password</h2>
+
+      <p>{{ selectedAccount.name }}</p>
+      <p>{{ selectedAccount.email }}</p>
+
+      <div class="alert error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form (ngSubmit)="savePassword()">
+
+        <div class="field">
+          <label for="newPassword">New Password</label>
+          <input
+            id="newPassword"
+            type="password"
+            name="resetPassword"
+            [(ngModel)]="resetPasswordValue"
+            placeholder="Minimum 12 characters"
+            autocomplete="new-password"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="resetConfirm">Confirm Password</label>
+          <input
+            id="resetConfirm"
+            type="password"
+            name="resetConfirm"
+            [(ngModel)]="resetConfirmPassword"
+            autocomplete="new-password"
+            required>
+        </div>
+
+        <div class="modal-actions">
+
+          <button
+            class="cancel-btn"
+            type="button"
+            [disabled]="busy"
+            (click)="closeReset()">
+            Cancel
+          </button>
+
+          <button
+            class="primary-btn"
+            type="submit"
+            [disabled]="busy">
+            Save Password
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

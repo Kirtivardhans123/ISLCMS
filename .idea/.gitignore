@@ -1,0 +1,42 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Angular build files
+dist/
+.angular/
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private documents and uploads
+uploads/
+private/
+
+# Database backups
+*.archive
+*.bson
+dump/
+backups/
+
+# Configuration exports
+phase7e-config.txt
+academic-models.txt
+
+# Editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Deployment
+.vercel/

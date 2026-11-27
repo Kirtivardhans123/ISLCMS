@@ -1,0 +1,277 @@
+
+<div class="schedule-page">
+
+  <header class="page-header">
+
+    <div>
+      <h1>Examination Scheduling</h1>
+      <p>Create and manage university examinations.</p>
+    </div>
+
+    <button class="primary" (click)="openForm()">
+      + Schedule Exam
+    </button>
+
+  </header>
+
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <p>Total Examinations</p>
+      <h2>{{ schedules.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Scheduled</p>
+      <h2>{{ scheduledCount }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Completed</p>
+      <h2>{{ completedCount }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <p>Cancelled</p>
+      <h2>{{ cancelledCount }}</h2>
+    </div>
+
+  </div>
+
+  <div class="success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="panel" *ngIf="showForm">
+
+    <h2>
+      {{ editingId ? 'Edit Examination' : 'Schedule Examination' }}
+    </h2>
+
+    <form (ngSubmit)="saveSchedule()">
+
+      <div class="form-grid">
+
+        <div class="field">
+          <label>Course Code</label>
+          <input
+            name="courseCode"
+            [(ngModel)]="form.courseCode"
+            placeholder="MCA301"
+            required>
+        </div>
+
+        <div class="field">
+          <label>Subject Name</label>
+          <input
+            name="subject"
+            [(ngModel)]="form.subject"
+            placeholder="Machine Learning"
+            required>
+        </div>
+
+        <div class="field">
+          <label>Department</label>
+          <input
+            name="department"
+            [(ngModel)]="form.department"
+            list="departmentOptions"
+            required>
+
+          <datalist id="departmentOptions">
+            <option *ngFor="let item of departments"
+                    [value]="item">
+            </option>
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label>Semester</label>
+          <select name="semester"
+                  [(ngModel)]="form.semester">
+            <option *ngFor="let item of semesters"
+                    [ngValue]="item">
+              Semester {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Examination Date</label>
+          <input type="date"
+                 name="examDate"
+                 [(ngModel)]="form.examDate"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Examination Type</label>
+          <select name="examType"
+                  [(ngModel)]="form.examType">
+            <option *ngFor="let item of examTypes"
+                    [value]="item">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Start Time</label>
+          <input type="time"
+                 name="startTime"
+                 [(ngModel)]="form.startTime"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>End Time</label>
+          <input type="time"
+                 name="endTime"
+                 [(ngModel)]="form.endTime"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Room Number</label>
+          <input name="room"
+                 [(ngModel)]="form.room"
+                 placeholder="Room 204"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Status</label>
+          <select name="status"
+                  [(ngModel)]="form.status">
+            <option>Scheduled</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </div>
+
+        <div class="field full-width">
+          <label>Instructions</label>
+          <textarea
+            name="instructions"
+            [(ngModel)]="form.instructions"
+            rows="4"
+            placeholder="Bring admit card and university ID">
+          </textarea>
+        </div>
+
+      </div>
+
+      <div class="actions">
+
+        <button type="button"
+                class="secondary"
+                (click)="closeForm()">
+          Cancel
+        </button>
+
+        <button type="submit"
+                class="primary"
+                [disabled]="saving">
+          {{ saving ? 'Saving...' : 'Save Examination' }}
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+  <div class="panel">
+
+    <div class="table-header">
+
+      <h2>Examination Schedule</h2>
+
+      <input
+        [(ngModel)]="searchText"
+        placeholder="Search examinations...">
+
+    </div>
+
+    <p *ngIf="loading">Loading examinations...</p>
+
+    <p *ngIf="!loading && !filteredSchedules.length">
+      No examinations found.
+    </p>
+
+    <div class="table-wrap">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Department</th>
+            <th>Semester</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Room</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of filteredSchedules">
+
+            <td>
+              <strong>{{ item.subject }}</strong>
+              <small>{{ item.courseCode }}</small>
+            </td>
+
+            <td>{{ item.department }}</td>
+
+            <td>{{ item.semester }}</td>
+
+            <td>
+              {{ item.examDate | date:'dd MMM yyyy':'UTC' }}
+            </td>
+
+            <td>
+              {{ item.startTime }} - {{ item.endTime }}
+            </td>
+
+            <td>{{ item.room }}</td>
+
+            <td>
+              <span class="status"
+                    [class.cancelled]="item.status === 'Cancelled'"
+                    [class.completed]="item.status === 'Completed'">
+                {{ item.status }}
+              </span>
+            </td>
+
+            <td>
+              <button class="edit"
+                      (click)="editSchedule(item)">
+                Edit
+              </button>
+
+              <button class="danger"
+                      *ngIf="item.status === 'Scheduled'"
+                      (click)="cancelSchedule(item)">
+                Cancel
+              </button>
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>

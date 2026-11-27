@@ -1,0 +1,123 @@
+
+<div class="login-container">
+
+  <section class="brand-panel">
+
+    <div class="brand-logo">SLCMS</div>
+
+    <div class="brand-content">
+
+      <span class="tag">DIGITAL CAMPUS PORTAL</span>
+
+      <h1>
+        Your academic journey.<br>
+        One connected platform.
+      </h1>
+
+      <p>
+        Student Lifecycle Management System
+        brings your entire academic experience
+        together in one place.
+      </p>
+
+      <div class="features">
+        <div>✓ Academic Management</div>
+        <div>✓ Attendance Tracking</div>
+        <div>✓ Student Performance</div>
+        <div>✓ Campus Connectivity</div>
+      </div>
+
+    </div>
+
+    <div class="brand-footer">
+      Student Lifecycle Management System
+    </div>
+
+  </section>
+
+  <section class="login-panel">
+
+    <div class="login-card">
+
+      <div class="mobile-logo">SLCMS</div>
+
+      <span class="welcome-tag">WELCOME BACK</span>
+
+      <h2>Sign in to your account</h2>
+
+      <p class="subtitle">
+        Enter your credentials to access your portal.
+      </p>
+
+      <form #loginForm="ngForm"
+            (ngSubmit)="onSubmit()">
+
+        <label for="email">Email Address</label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          autocomplete="username"
+          required
+          email
+        >
+
+        <label for="password">Password</label>
+
+        <div class="password-field">
+
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            class="password-toggle"
+            type="button"
+            [attr.aria-pressed]="showPassword"
+            (click)="showPassword = !showPassword">
+
+            {{ showPassword ? 'Hide' : 'Show' }}
+
+          </button>
+
+        </div>
+
+        <div class="error-message"
+             role="alert"
+             *ngIf="error">
+          {{ error }}
+        </div>
+
+        <button
+          class="login-button"
+          type="submit"
+          [disabled]="isLoading || loginForm.invalid">
+
+          {{ isLoading ? 'Signing in...' : 'Sign In' }}
+
+        </button>
+
+      </form>
+
+      <div class="support">
+        Need an account? Contact your administrator.
+      </div>
+
+      <div class="footer">
+        SLCMS | Secure Academic Portal
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

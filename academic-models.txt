@@ -1,0 +1,588 @@
+
+========== Student.js ==========
+const mongoose = require("mongoose");
+
+// 1️⃣ DEFINE SCHEMA
+const studentSchema = new mongoose.Schema(
+  {
+    _id: {
+      type: String
+    },
+    studentId: {
+      type: String,
+      required: true,
+      unique: true
+    },
+
+    name: {
+      type: String,
+      required: true
+    },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true
+    },
+
+    department: {
+      type: String,
+      required: true
+    },
+
+    currentSemester: {
+      type: Number,
+      required: true
+    },
+
+    lifecycleStage: {
+      type: String,
+      enum: ["APPLICANT", "ENROLLED", "ACADEMICS", "GRADUATION_ELIGIBLE", "ALUMNI"],
+      default: "APPLICANT"
+    },
+
+    attendancePercentage: {
+      type: Number,
+      default: 0
+    },
+
+    gpa: {
+      type: Number,
+      default: 0
+    },
+
+    riskStatus: {
+      type: String,
+      enum: ["Low", "Medium", "High", "Critical"],
+      default: "Low"
+    },
+
+    lifeCycleIndex: {
+      type: Number,
+      default: 0
+    },
+
+    placementEligible: {
+      type: Boolean,
+      default: false
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+
+// ⚠️ NO PRE-SAVE INTELLIGENCE LOGIC HERE
+// Intelligence is handled ONLY in studentIntelligence.js
+
+module.exports = mongoose.model("Student", studentSchema);
+
+========== Attendance.js ==========
+const mongoose = require("mongoose");
+
+const attendanceSchema = new mongoose.Schema({
+
+  studentId: {
+    type: String,
+    ref: "Student",
+    required: true
+  },
+
+  date: {
+    type: Date,
+    required: true
+  },
+
+  subject: {
+    type: String, // e.g., "Mathematics", "Science"
+    required: true
+  },
+
+  status: {
+    type: String,
+    enum: ["Present", "Absent"],
+    required: true
+  }
+
+}, {
+  timestamps: true
+});
+
+module.exports = mongoose.model("Attendance", attendanceSchema);
+
+========== Marks.js ==========
+const mongoose = require("mongoose");
+
+const marksSchema = new mongoose.Schema(
+  {
+    studentId: {
+      type: String,
+      ref: "Student",
+      required: true
+    },
+
+    subject: {
+      type: String,
+      required: true
+    },
+
+    marks: {
+      type: Number,
+      required: true
+    }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Marks", marksSchema);
+
+========== Exam.js ==========
+const mongoose = require("mongoose");
+
+const examSchema = new mongoose.Schema(
+  {
+    studentId: { type: String, required: true, ref: "Student" },
+    studentName: { type: String, default: "" },
+    courseCode: { type: String, required: true },
+    courseName: { type: String, default: "" },
+    department: { type: String, default: "" },
+    semester: { type: Number, required: true },
+    type: {
+      type: String,
+      enum: ["Internal-1", "Internal-2", "Mid-Sem", "End-Sem", "Practical", "Assignment"],
+      default: "Internal-1"
+    },
+    maxMarks: { type: Number, required: true, default: 100 },
+    obtainedMarks: { type: Number, required: true, default: 0 },
+    grade: { type: String, default: "" },
+    gradePoints: { type: Number, default: 0 },
+    examDate: { type: Date, default: null },
+    remarks: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+// Auto-calculate grade and grade points
+examSchema.pre("save", function () {
+  const percentage = this.maxMarks > 0 ? (this.obtainedMarks / this.maxMarks) * 100 : 0;
+  if (percentage >= 90) { this.grade = "O"; this.gradePoints = 10; }
+  else if (percentage >= 80) { this.grade = "A+"; this.gradePoints = 9; }
+  else if (percentage >= 70) { this.grade = "A"; this.gradePoints = 8; }
+  else if (percentage >= 60) { this.grade = "B+"; this.gradePoints = 7; }
+  else if (percentage >= 50) { this.grade = "B"; this.gradePoints = 6; }
+  else if (percentage >= 40) { this.grade = "C"; this.gradePoints = 5; }
+  else { this.grade = "F"; this.gradePoints = 0; }
+});
+
+module.exports = mongoose.model("Exam", examSchema);
+
+========== Fee.js ==========
+const mongoose = require("mongoose");
+
+const feeSchema = new mongoose.Schema(
+  {
+    studentId: { type: String, required: true },
+    studentName: { type: String, default: "" },
+    department: { type: String, default: "" },
+    feeType: {
+      type: String,
+      enum: ["Tuition", "Hostel", "Transport", "Library", "Lab", "Exam", "Development", "Other"],
+      required: true
+    },
+    amount: { type: Number, required: true },
+    discount: { type: Number, default: 0 },
+    fine: { type: Number, default: 0 },
+    netAmount: { type: Number, default: 0 },
+    dueDate: { type: Date, required: true },
+    paidDate: { type: Date, default: null },
+    status: {
+      type: String,
+      enum: ["Pending", "Paid", "Overdue", "Waived"],
+      default: "Pending"
+    },
+    paymentMode: {
+      type: String,
+      enum: ["Online", "Cash", "DD", "Cheque", "UPI", ""],
+      default: ""
+    },
+    receiptNumber: { type: String, default: "" },
+    semester: { type: Number, default: 1 },
+    academicYear: { type: String, default: "" },
+    notes: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+feeSchema.pre("save", function () {
+  this.netAmount = Math.max(0, this.amount - this.discount + this.fine);
+
+  // Auto-mark overdue
+  if (this.status === "Pending" && this.dueDate && new Date() > this.dueDate) {
+    this.status = "Overdue";
+    this.fine = Math.max(this.fine, Math.round(this.amount * 0.02)); // 2% fine
+    this.netAmount = Math.max(0, this.amount - this.discount + this.fine);
+  }
+
+  // Generate receipt number on payment
+  if (this.status === "Paid" && !this.receiptNumber) {
+    this.receiptNumber = `RCP-${Date.now()}`;
+  }
+});
+
+module.exports = mongoose.model("Fee", feeSchema);
+
+========== Announcement.js ==========
+const mongoose = require("mongoose");
+
+const announcementSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    body: { type: String, required: true },
+    type: {
+      type: String,
+      enum: ["General", "Urgent", "Academic", "Finance", "Placement", "Event"],
+      default: "General"
+    },
+    targetAudience: {
+      type: String,
+      enum: ["All", "Students", "Faculty", "Staff"],
+      default: "All"
+    },
+    department: { type: String, default: "All" },
+    createdBy: { type: String, default: "Admin" },
+    expiresAt: { type: Date, default: null },
+    isPinned: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: true },
+    viewCount: { type: Number, default: 0 }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Announcement", announcementSchema);
+
+========== Placement.js ==========
+const mongoose = require("mongoose");
+
+const placementSchema = new mongoose.Schema(
+  {
+    studentId: { type: String, required: true },
+    studentName: { type: String, default: "" },
+    department: { type: String, default: "" },
+    companyName: { type: String, required: true },
+    role: { type: String, required: true },
+    type: {
+      type: String,
+      enum: ["Internship", "Full-Time", "Contract", "Part-Time"],
+      default: "Full-Time"
+    },
+    ctc: { type: Number, default: 0 }, // in LPA
+    stipend: { type: Number, default: 0 }, // for internships, monthly
+    status: {
+      type: String,
+      enum: ["Applied", "Shortlisted", "Interview", "Selected", "Rejected", "Withdrawn"],
+      default: "Applied"
+    },
+    driveDate: { type: Date, default: null },
+    offerLetterSent: { type: Boolean, default: false },
+    joiningDate: { type: Date, default: null },
+    location: { type: String, default: "" },
+    notes: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Placement", placementSchema);
+
+========== Student.js ==========
+const mongoose = require("mongoose");
+
+// 1️⃣ DEFINE SCHEMA
+const studentSchema = new mongoose.Schema(
+  {
+    _id: {
+      type: String
+    },
+    studentId: {
+      type: String,
+      required: true,
+      unique: true
+    },
+
+    name: {
+      type: String,
+      required: true
+    },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true
+    },
+
+    department: {
+      type: String,
+      required: true
+    },
+
+    currentSemester: {
+      type: Number,
+      required: true
+    },
+
+    lifecycleStage: {
+      type: String,
+      enum: ["APPLICANT", "ENROLLED", "ACADEMICS", "GRADUATION_ELIGIBLE", "ALUMNI"],
+      default: "APPLICANT"
+    },
+
+    attendancePercentage: {
+      type: Number,
+      default: 0
+    },
+
+    gpa: {
+      type: Number,
+      default: 0
+    },
+
+    riskStatus: {
+      type: String,
+      enum: ["Low", "Medium", "High", "Critical"],
+      default: "Low"
+    },
+
+    lifeCycleIndex: {
+      type: Number,
+      default: 0
+    },
+
+    placementEligible: {
+      type: Boolean,
+      default: false
+    }
+  },
+  {
+    timestamps: true
+  }
+);
+
+// ⚠️ NO PRE-SAVE INTELLIGENCE LOGIC HERE
+// Intelligence is handled ONLY in studentIntelligence.js
+
+module.exports = mongoose.model("Student", studentSchema);
+
+========== Attendance.js ==========
+const mongoose = require("mongoose");
+
+const attendanceSchema = new mongoose.Schema({
+
+  studentId: {
+    type: String,
+    ref: "Student",
+    required: true
+  },
+
+  date: {
+    type: Date,
+    required: true
+  },
+
+  subject: {
+    type: String, // e.g., "Mathematics", "Science"
+    required: true
+  },
+
+  status: {
+    type: String,
+    enum: ["Present", "Absent"],
+    required: true
+  }
+
+}, {
+  timestamps: true
+});
+
+module.exports = mongoose.model("Attendance", attendanceSchema);
+
+========== Marks.js ==========
+const mongoose = require("mongoose");
+
+const marksSchema = new mongoose.Schema(
+  {
+    studentId: {
+      type: String,
+      ref: "Student",
+      required: true
+    },
+
+    subject: {
+      type: String,
+      required: true
+    },
+
+    marks: {
+      type: Number,
+      required: true
+    }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Marks", marksSchema);
+
+========== Exam.js ==========
+const mongoose = require("mongoose");
+
+const examSchema = new mongoose.Schema(
+  {
+    studentId: { type: String, required: true, ref: "Student" },
+    studentName: { type: String, default: "" },
+    courseCode: { type: String, required: true },
+    courseName: { type: String, default: "" },
+    department: { type: String, default: "" },
+    semester: { type: Number, required: true },
+    type: {
+      type: String,
+      enum: ["Internal-1", "Internal-2", "Mid-Sem", "End-Sem", "Practical", "Assignment"],
+      default: "Internal-1"
+    },
+    maxMarks: { type: Number, required: true, default: 100 },
+    obtainedMarks: { type: Number, required: true, default: 0 },
+    grade: { type: String, default: "" },
+    gradePoints: { type: Number, default: 0 },
+    examDate: { type: Date, default: null },
+    remarks: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+// Auto-calculate grade and grade points
+examSchema.pre("save", function () {
+  const percentage = this.maxMarks > 0 ? (this.obtainedMarks / this.maxMarks) * 100 : 0;
+  if (percentage >= 90) { this.grade = "O"; this.gradePoints = 10; }
+  else if (percentage >= 80) { this.grade = "A+"; this.gradePoints = 9; }
+  else if (percentage >= 70) { this.grade = "A"; this.gradePoints = 8; }
+  else if (percentage >= 60) { this.grade = "B+"; this.gradePoints = 7; }
+  else if (percentage >= 50) { this.grade = "B"; this.gradePoints = 6; }
+  else if (percentage >= 40) { this.grade = "C"; this.gradePoints = 5; }
+  else { this.grade = "F"; this.gradePoints = 0; }
+});
+
+module.exports = mongoose.model("Exam", examSchema);
+
+========== Fee.js ==========
+const mongoose = require("mongoose");
+
+const feeSchema = new mongoose.Schema(
+  {
+    studentId: { type: String, required: true },
+    studentName: { type: String, default: "" },
+    department: { type: String, default: "" },
+    feeType: {
+      type: String,
+      enum: ["Tuition", "Hostel", "Transport", "Library", "Lab", "Exam", "Development", "Other"],
+      required: true
+    },
+    amount: { type: Number, required: true },
+    discount: { type: Number, default: 0 },
+    fine: { type: Number, default: 0 },
+    netAmount: { type: Number, default: 0 },
+    dueDate: { type: Date, required: true },
+    paidDate: { type: Date, default: null },
+    status: {
+      type: String,
+      enum: ["Pending", "Paid", "Overdue", "Waived"],
+      default: "Pending"
+    },
+    paymentMode: {
+      type: String,
+      enum: ["Online", "Cash", "DD", "Cheque", "UPI", ""],
+      default: ""
+    },
+    receiptNumber: { type: String, default: "" },
+    semester: { type: Number, default: 1 },
+    academicYear: { type: String, default: "" },
+    notes: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+feeSchema.pre("save", function () {
+  this.netAmount = Math.max(0, this.amount - this.discount + this.fine);
+
+  // Auto-mark overdue
+  if (this.status === "Pending" && this.dueDate && new Date() > this.dueDate) {
+    this.status = "Overdue";
+    this.fine = Math.max(this.fine, Math.round(this.amount * 0.02)); // 2% fine
+    this.netAmount = Math.max(0, this.amount - this.discount + this.fine);
+  }
+
+  // Generate receipt number on payment
+  if (this.status === "Paid" && !this.receiptNumber) {
+    this.receiptNumber = `RCP-${Date.now()}`;
+  }
+});
+
+module.exports = mongoose.model("Fee", feeSchema);
+
+========== Announcement.js ==========
+const mongoose = require("mongoose");
+
+const announcementSchema = new mongoose.Schema(
+  {
+    title: { type: String, required: true },
+    body: { type: String, required: true },
+    type: {
+      type: String,
+      enum: ["General", "Urgent", "Academic", "Finance", "Placement", "Event"],
+      default: "General"
+    },
+    targetAudience: {
+      type: String,
+      enum: ["All", "Students", "Faculty", "Staff"],
+      default: "All"
+    },
+    department: { type: String, default: "All" },
+    createdBy: { type: String, default: "Admin" },
+    expiresAt: { type: Date, default: null },
+    isPinned: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: true },
+    viewCount: { type: Number, default: 0 }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Announcement", announcementSchema);
+
+========== Placement.js ==========
+const mongoose = require("mongoose");
+
+const placementSchema = new mongoose.Schema(
+  {
+    studentId: { type: String, required: true },
+    studentName: { type: String, default: "" },
+    department: { type: String, default: "" },
+    companyName: { type: String, required: true },
+    role: { type: String, required: true },
+    type: {
+      type: String,
+      enum: ["Internship", "Full-Time", "Contract", "Part-Time"],
+      default: "Full-Time"
+    },
+    ctc: { type: Number, default: 0 }, // in LPA
+    stipend: { type: Number, default: 0 }, // for internships, monthly
+    status: {
+      type: String,
+      enum: ["Applied", "Shortlisted", "Interview", "Selected", "Rejected", "Withdrawn"],
+      default: "Applied"
+    },
+    driveDate: { type: Date, default: null },
+    offerLetterSent: { type: Boolean, default: false },
+    joiningDate: { type: Date, default: null },
+    location: { type: String, default: "" },
+    notes: { type: String, default: "" }
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Placement", placementSchema);
