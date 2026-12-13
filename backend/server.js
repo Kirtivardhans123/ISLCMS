@@ -31,6 +31,11 @@ const app = express();
 
 // ── Middleware ───────────────────────────────────────────────────────
 app.disable("x-powered-by");
+const legacyHost = process.env.RENDER_EXTERNAL_HOSTNAME === "slcms.onrender.com";
+if (legacyHost) {
+  app.get("/healthz", (req, res) => res.sendStatus(200));
+  app.use((req, res) => res.redirect(308, "https://islcms.onrender.com" + req.originalUrl));
+}
 app.use(express.json());
 
 app.get("/healthz", (req, res) => {
@@ -78,7 +83,7 @@ async function start() {
     if (process.env.JWT_SECRET.length < 32) throw new Error("JWT_SECRET needs at least 32 characters");
     require("node:fs").accessSync(path.join(webRoot, "index.html"));
   }
-  await mongoose.connect(process.env.MONGO_URI);
+  if (!legacyHost) await mongoose.connect(process.env.MONGO_URI);
   const port = Number(process.env.PORT || 3000);
   app.listen(port, "0.0.0.0", () => console.log("ISLCMS listening on port", port));
 }
