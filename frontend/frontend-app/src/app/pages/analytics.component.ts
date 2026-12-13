@@ -147,7 +147,7 @@ Chart.register(...registerables);
     .yellow { border-left:4px solid #f59e0b; } .rose { border-left:4px solid #f43f5e; }
     .purple { border-left:4px solid #a855f7; } .teal { border-left:4px solid #14b8a6; }
 
-    .charts-row { display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-bottom:1.5rem; }
+    .charts-row { display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.25rem;margin-bottom:1.5rem; }
     .chart-card { background:#fff;border-radius:14px;padding:1.25rem;box-shadow:0 2px 12px rgba(0,0,0,.07); }
     .chart-card h4 { margin:0 0 1rem;font-size:.95rem;color:#1e293b;font-weight:600; }
     .chart-card canvas { max-height:220px; }

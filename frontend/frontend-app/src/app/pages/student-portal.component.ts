@@ -48,7 +48,6 @@ export class StudentPortalComponent implements OnInit {
     { id: 'announcements', icon: '', label: 'Announcements' },
     { id: 'placements', icon: '', label: 'Placements' },
     { id: 'timetable', icon: '', label: 'Exam Timetable' },
-    { id: 'timetable',icon: '', label: 'Exam Timetable'},
   ];
 
   constructor(

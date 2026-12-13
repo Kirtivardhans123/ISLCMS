@@ -1,1 +1,76 @@
-/* You can add global styles to this file, and also import other style files */
+/* Keep the portal shells aligned with the viewport. */
+body { margin: 0; }
+.nav-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgb(15 23 42 / 45%);
+    border: 0;
+    padding: 0;
+  }
+  .portal .sidebar { height: 100dvh; visibility: hidden; }
+  .portal .sidebar.open { visibility: visible; }
+  .portal .main-content { overflow-wrap: anywhere; }
+}
+
+/* Keep horizontal scrolling local to wide data tables. */
+.content-area :is(.recent-section, .chart-card, .alumni-section, .fg, .field, .panel) {
+  min-width: 0;
+}
+.content-area :is(.table-card, .table-container, .table-wrap, .table-wrapper),
+.portal .table-wrap {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+.content-area :is(input, select, textarea) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+.content-area :is(.page-header, .header-section, .header, .filter-bar, .search-bar,
+    .tab-nav, .form-actions, .btn-group, .modal-actions, .funnel-stats, .risk-item,
+    .ann-header, .ann-meta, .ann-actions, .card-top, .meta-row) {
+  flex-wrap: wrap;
+  row-gap: .75rem;
+}
+.content-area :is(.form-group, .btn-group, .search-bar, .filter-bar > *, .chart-card canvas) {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 900px) {
+  .content-area .search-bar input { flex: 1 1 12rem; }
+  .content-area .search-bar { width: min(100%, 24rem); }
+}
+
+@media (max-width: 650px) {
+  .content-area .dashboard { padding: 0; }
+  .content-area :is(.dashboard, .page, .page-container, .account-page, .schedule-page) {
+    overflow-wrap: anywhere;
+  }
+  .content-area table { overflow-wrap: normal; }
+  .content-area :is(.header-section, .header, .page-header) { gap: .75rem; }
+  .content-area :is(h1, .page-header h1) { font-size: 1.4rem; }
+  .content-area :is(.header-section .user-info, .form-row, .actions) { flex-wrap: wrap; }
+  .content-area .form-group { flex: 1 1 100%; min-width: 0; }
+  .content-area .filter-bar > :is(input, select) { flex: 1 1 12rem; }
+  .layout-container .content-area :is(.form-grid, .course-grid, .alumni-grid, .bottom-row) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content-area :is(.form-card, .chart-card, .funnel-card) { padding: 1rem; }
+  .content-area .funnel-step { min-width: min(100%, 9rem); }
+  .content-area .funnel-stats { gap: .75rem; }
+  .content-area .funnel-bar { gap: .5rem; }
+  .content-area :is(.stat-card, .sum-card, .kpi-card, .mini-stat) { min-width: 0; }
+  .content-area :is(.form-card, .panel) button { max-width: 100%; }
+  .portal .header-title { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .portal .topbar { flex-wrap: wrap; }
+  .portal .content .stats-grid { grid-template-columns: 1fr; }
+  .content-area .account-page, .content-area .schedule-page { padding: 0; }
+}

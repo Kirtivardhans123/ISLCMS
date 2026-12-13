@@ -8,8 +8,9 @@ import { AuthService } from '../services/auth.service';
   standalone: true,
   imports: [CommonModule, RouterModule],
   template: `
-    <div class="layout-container">
-      <aside class="sidebar">
+    <div class="layout-container" (keydown.escape)="sidebarOpen = false">
+      <button *ngIf="sidebarOpen" class="nav-backdrop" aria-label="Close menu" (click)="sidebarOpen = false"></button>
+      <aside class="sidebar" id="admin-nav" [class.open]="sidebarOpen">
         <div class="logo">
           <div class="logo-icon"></div>
           <div class="logo-text">
@@ -17,7 +18,7 @@ import { AuthService } from '../services/auth.service';
           </div>
         </div>
 
-        <nav>
+        <nav (click)="sidebarOpen = false">
           <div class="nav-section">
             <span class="nav-label">Overview</span>
             <a routerLink="/dashboard" routerLinkActive="active">
@@ -108,6 +109,8 @@ import { AuthService } from '../services/auth.service';
 
       <main class="main-content">
         <header class="top-bar">
+          <button class="menu-toggle" aria-label="Toggle menu" aria-controls="admin-nav"
+                  [attr.aria-expanded]="sidebarOpen" (click)="sidebarOpen = !sidebarOpen">☰</button>
           <div class="breadcrumb">ISLCMS</div>
           <div class="user-info">
             <span class="online-dot"></span>
@@ -154,10 +157,22 @@ import { AuthService } from '../services/auth.service';
     .user-info { display:flex; align-items:center; gap:.5rem; font-size:.85rem; color:#374151; font-weight:500; }
     .online-dot { width:8px; height:8px; background:#10b981; border-radius:50%; display:inline-block; }
     .content-area { flex:1; overflow-y:auto; padding:1.5rem 2rem; }
-    @media(max-width:768px) { .content-area { padding:1rem; } }
+    .layout-container { height:100dvh; }
+    .menu-toggle { display:none; }
+    @media(max-width:900px) {
+      .sidebar { position:fixed; inset:0 auto 0 0; z-index:100; visibility:hidden; max-width:85vw; }
+      .sidebar.open { visibility:visible; }
+      nav a { min-height:44px; box-sizing:border-box; }
+      .top-bar { padding:.6rem 1rem; gap:.75rem; }
+      .breadcrumb { flex:1; }
+      .menu-toggle { display:block; width:44px; height:44px; border:0; border-radius:8px;
+        background:#eff6ff; color:#2563eb; font-size:1.25rem; cursor:pointer; }
+      .content-area { padding:1rem; }
+    }
   `]
 })
 export class MainLayoutComponent {
+  sidebarOpen = false;
   constructor(private authService: AuthService, private router: Router) { }
   logout() { this.authService.logout(); this.router.navigate(['/login']); }
 }

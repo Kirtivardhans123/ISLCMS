@@ -1,6 +1,7 @@
-<div class="portal">
+<div class="portal" (keydown.escape)="sidebarOpen = false">
+  <button *ngIf="sidebarOpen" class="nav-backdrop" aria-label="Close menu" (click)="toggleSidebar()"></button>
 
-  <aside class="sidebar" [class.open]="sidebarOpen">
+  <aside id="student-nav" class="sidebar" [class.open]="sidebarOpen">
 
     <div class="logo">
       ISLCMS
@@ -34,7 +35,8 @@
 
     <header class="topbar">
 
-      <button class="menu-toggle" aria-label="Toggle menu" (click)="toggleSidebar()">
+      <button class="menu-toggle" aria-label="Toggle menu" aria-controls="student-nav"
+              [attr.aria-expanded]="sidebarOpen" (click)="toggleSidebar()">
         ☰
       </button>
 
