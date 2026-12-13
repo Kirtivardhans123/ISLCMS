@@ -20,10 +20,10 @@ function replaceInDir(dir) {
         }
     }
 }
-replaceInDir('c:/Users/sashw/OneDrive/Documents/GitHub/SLCMS/frontend/frontend-app/src/app/pages');
+replaceInDir(path.join(__dirname, 'src/app/pages'));
 
 // Also fix the zone.js global issue in app.config.ts and main.ts so we don't need manual ChangeDetectorRef everywhere!
-const appConfigPath = 'c:/Users/sashw/OneDrive/Documents/GitHub/SLCMS/frontend/frontend-app/src/app/app.config.ts';
+const appConfigPath = path.join(__dirname, 'src/app/app.config.ts');
 let appConfig = fs.readFileSync(appConfigPath, 'utf8');
 if (!appConfig.includes('provideZoneChangeDetection')) {
     appConfig = appConfig.replace(
@@ -38,7 +38,7 @@ if (!appConfig.includes('provideZoneChangeDetection')) {
     console.log('Modified zone in app.config.ts');
 }
 
-const mainTsPath = 'c:/Users/sashw/OneDrive/Documents/GitHub/SLCMS/frontend/frontend-app/src/main.ts';
+const mainTsPath = path.join(__dirname, 'src/main.ts');
 let mainTs = fs.readFileSync(mainTsPath, 'utf8');
 if (!mainTs.includes('zone.js')) {
     fs.writeFileSync(mainTsPath, "import 'zone.js';\n" + mainTs, 'utf8');

@@ -1,5 +1,5 @@
 /**
- * SLCMS — Master Seed Script
+ * Interegrated student life cycle management system — Master Seed Script
  * Seeds all collections with realistic sample data.
  *
  * Usage:  node seedAll.js

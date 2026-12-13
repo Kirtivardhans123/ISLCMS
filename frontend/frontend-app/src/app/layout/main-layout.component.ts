@@ -13,8 +13,7 @@ import { AuthService } from '../services/auth.service';
         <div class="logo">
           <div class="logo-icon"></div>
           <div class="logo-text">
-            <h2>SLCMS</h2>
-            <span>Student Lifecycle</span>
+            <h2>Interegrated student life cycle management system</h2>
           </div>
         </div>
 
@@ -109,7 +108,7 @@ import { AuthService } from '../services/auth.service';
 
       <main class="main-content">
         <header class="top-bar">
-          <div class="breadcrumb">Student Lifecycle Management System</div>
+          <div class="breadcrumb">Interegrated student life cycle management system</div>
           <div class="user-info">
             <span class="online-dot"></span>
             <span>Admin Portal</span>
@@ -132,8 +131,7 @@ import { AuthService } from '../services/auth.service';
     /* Logo */
     .logo { padding:1.25rem 1rem; display:flex; align-items:center; gap:.75rem; border-bottom:1px solid #1e3a5f; }
     .logo-icon { font-size:1.8rem; }
-    .logo-text h2 { margin:0; font-size:1.1rem; color:#f1f5f9; font-weight:800; letter-spacing:-.5px; }
-    .logo-text span { font-size:.7rem; color:#64748b; font-weight:500; }
+    .logo-text h2 { margin:0; font-size:1rem; line-height:1.35; text-wrap:balance; color:#f1f5f9; font-weight:800; letter-spacing:-.5px; }
 
     /* Nav sections */
     nav { flex:1; padding:.5rem 0; }

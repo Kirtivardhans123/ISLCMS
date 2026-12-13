@@ -1,5 +1,5 @@
 # =============================================================
-# SLCMS — Frontend Angular Dependencies
+# Interegrated student life cycle management system — Frontend Angular Dependencies
 # =============================================================
 # This file documents all required npm packages for the Angular
 # frontend application.

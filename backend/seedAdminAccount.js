@@ -28,7 +28,7 @@ async function createAdmin() {
     const hashedPassword = await bcrypt.hash(password, 12);
 
     await User.create({
-      name: "SLCMS Administrator",
+      name: "Interegrated student life cycle management system Administrator",
       email: email,
       password: hashedPassword,
       role: "Admin"

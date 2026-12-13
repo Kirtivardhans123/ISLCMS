@@ -33,7 +33,9 @@
 }
 
 .logo {
-  font-size: 28px;
+  font-size: 17px;
+  line-height: 1.35;
+  text-wrap: balance;
   font-weight: 800;
   padding: 0 12px 30px;
 }

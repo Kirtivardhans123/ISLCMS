@@ -1,6 +1,7 @@
 {
   "name": "frontend-app",
   "version": "0.0.0",
+  "description": "Interegrated student life cycle management system",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
