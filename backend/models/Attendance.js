@@ -2,6 +2,8 @@ const mongoose = require("mongoose");
 
 const attendanceSchema = new mongoose.Schema({
 
+  courseId: mongoose.Schema.Types.ObjectId,
+  markedBy: mongoose.Schema.Types.ObjectId,
   studentId: {
     type: String,
     ref: "Student",
@@ -27,5 +29,7 @@ const attendanceSchema = new mongoose.Schema({
 }, {
   timestamps: true
 });
+
+attendanceSchema.index({ courseId: 1, studentId: 1, date: 1 }, { unique: true, partialFilterExpression: { courseId: { $type: "objectId" } } });
 
 module.exports = mongoose.model("Attendance", attendanceSchema);

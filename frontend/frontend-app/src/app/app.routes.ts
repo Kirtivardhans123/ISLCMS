@@ -3,7 +3,7 @@ import { LoginComponent } from './pages/login.component';
 
 import {
   authGuard,
-  adminGuard,
+  adminGuard, facultyGuard,
   studentGuard
 } from './guards/auth.guard';
 
@@ -20,6 +20,16 @@ export const routes: Routes = [
     component: LoginComponent
   },
 
+  {
+    path: 'faculty',
+    loadComponent: () => import('./pages/faculty.component').then(m => m.FacultyComponent),
+    canActivate: [authGuard, facultyGuard]
+  },
+  {
+    path: 'faculty/change-password',
+    loadComponent: () => import('./pages/change-password.component').then(m => m.ChangePasswordComponent),
+    canActivate: [authGuard, facultyGuard]
+  },
   {
     path: 'student-portal',
     loadComponent: () => import('./pages/student-portal.component').then(m => m.StudentPortalComponent),
@@ -69,6 +79,7 @@ export const routes: Routes = [
 
       { path: 'students', loadComponent: () => import('./pages/students.component').then(m => m.StudentsComponent) },
 
+      { path: 'faculty-accounts', loadComponent: () => import('./pages/faculty-accounts.component').then(m => m.FacultyAccountsComponent) },
       { path: 'student-accounts', loadComponent: () => import('./pages/student-accounts.component').then(m => m.StudentAccountsComponent) },
 
       { path: 'exam-schedule',loadComponent: () => import('./pages/exam-schedule.component').then(m => m.ExamScheduleComponent) },

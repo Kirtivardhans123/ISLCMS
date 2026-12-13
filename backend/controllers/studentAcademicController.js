@@ -64,11 +64,13 @@ exports.getAcademicDashboard = async (req, res) => {
 
       Announcement.find({
         isActive: true,
+        department: { $in: ["All", "", null, student.department] },
+        $or: [{ expiresAt: null }, { expiresAt: { $gt: new Date() } }],
         targetAudience: {
           $in: ["Student", "Students", "All"]
         }
       })
-        .select("title content message type createdAt isPinned")
+        .select("title body content message type createdAt isPinned")
         .sort({ isPinned: -1, createdAt: -1 })
         .lean(),
 
@@ -190,7 +192,7 @@ exports.getAcademicDashboard = async (req, res) => {
       marks,
       exams,
       fees,
-      announcements,
+      announcements: announcements.map(a => ({ ...a, content: a.body || a.content })),
       placements,
       performance
     });

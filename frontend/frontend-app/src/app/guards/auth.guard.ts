@@ -32,6 +32,8 @@ export const adminGuard: CanActivateFn = () => {
     return true;
   }
 
+  if (auth.getRole() === 'Faculty') return router.createUrlTree(['/faculty']);
+
   if (auth.getRole() === 'Student') {
     return router.createUrlTree(['/student-portal']);
   }
@@ -58,3 +60,5 @@ export const studentGuard: CanActivateFn = () => {
 
   return router.createUrlTree(['/login']);
 };
+
+export const facultyGuard: CanActivateFn = () => inject(AuthService).getRole() === 'Faculty' || inject(Router).createUrlTree(['/login']);

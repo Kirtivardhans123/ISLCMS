@@ -17,6 +17,14 @@ ISLCMS helps college administrators manage a student's journey from admission to
 
 The admin sidebar collapses into a menu on screens up to 900 pixels wide. On small screens, swipe inside wide tables to see additional columns.
 
+## Faculty access
+
+1. In Academics, create the course. Under **Faculty Accounts**, create the teacher's login and share the initial password privately.
+2. Choose the course, select the teacher and check the enrolled students. Save course access. A faculty email in Academics alone grants no access.
+3. The teacher signs in at /login, changes their password and opens the assigned class. Select a date and mark each student present or absent. Selecting another status corrects that day's entry.
+
+The faculty register tracks one entry per course, student and day. Its percentages cover entries in that register. The student dashboard also counts legacy admin entries, so avoid recording the same class through both screens. Faculty can read current university and faculty notices for their departments. Administrators can remove an assignment or disable an account to revoke access.
+
 ## Screenshots
 
 The sign-in pages are from the live site. The other screenshots show the production build with fictional records to protect student privacy. Select an image to see it at full size.
@@ -95,7 +103,7 @@ Run these commands from the repository root after installing both sets of depend
 ```powershell
 npm --prefix frontend/frontend-app run build
 npm --prefix frontend/frontend-app test -- --watch=false
-node --test backend/server.test.js
+node --test backend/server.test.js backend/faculty.test.js
 ```
 
 ## Architecture and deployment
@@ -104,7 +112,7 @@ The Angular 21 frontend uses Chart.js for analytics. During development, the [An
 
 | Source | Contents |
 | --- | --- |
-| [Frontend routes](frontend/frontend-app/src/app/app.routes.ts) | Login, admin and student navigation with role guards |
+| [Frontend routes](frontend/frontend-app/src/app/app.routes.ts) | Login, admin, faculty and student navigation with role guards |
 | [Pages](frontend/frontend-app/src/app/pages) and [services](frontend/frontend-app/src/app/services) | Angular views and API clients |
 | [API routes](backend/routes) and [controllers](backend/controllers) | Request handling and business logic |
 | [Models](backend/models) | MongoDB schemas |

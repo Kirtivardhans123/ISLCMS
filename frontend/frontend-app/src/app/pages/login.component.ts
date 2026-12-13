@@ -46,7 +46,9 @@ export class LoginComponent {
 
         const role = this.authService.getRole();
 
-        if (role === 'Student') {
+        if (role === 'Faculty') {
+          this.router.navigate(['/faculty']);
+        } else if (role === 'Student') {
           this.router.navigate(['/student-portal']);
         } else if (role === 'Admin') {
           this.router.navigate(['/dashboard']);

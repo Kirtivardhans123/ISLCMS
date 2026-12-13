@@ -58,6 +58,7 @@ app.use("/api/exam-schedules", examScheduleRoutes);
 // ── New Module API Routes ─────────────────────────────────────────────
 app.use("/api/leads", leadRoutes);
 app.use("/api/admissions", admissionRoutes);
+app.use("/api/faculty", require("./routes/facultyRoutes"));
 app.use("/api/courses", courseRoutes);
 app.use("/api/exams", examRoutes);
 app.use("/api/fees", feeRoutes);

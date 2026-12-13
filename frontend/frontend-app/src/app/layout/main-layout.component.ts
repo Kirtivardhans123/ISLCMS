@@ -44,6 +44,9 @@ import { AuthService } from '../services/auth.service';
             <a routerLink="/student-accounts" routerLinkActive="active">
               <i class="icon"></i><span>Student Accounts</span>
             </a>
+            <a routerLink="/faculty-accounts" routerLinkActive="active">
+              <i class="icon"></i><span>Faculty Accounts</span>
+            </a>
             <a routerLink="/attendance" routerLinkActive="active">
               <i class="icon"></i><span>Attendance</span>
             </a>

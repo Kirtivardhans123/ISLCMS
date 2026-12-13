@@ -32,7 +32,7 @@ router.get(
 
 router.patch(
   "/change-password",
-  authMiddleware(["Student"]),
+  authMiddleware(["Student", "Faculty"]),
   changePassword
 );
 

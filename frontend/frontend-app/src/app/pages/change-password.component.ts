@@ -99,6 +99,6 @@ export class ChangePasswordComponent {
   }
 
   goBack(): void {
-    this.router.navigate(['/student-portal']);
+    this.router.navigate([this.authService.getRole() === 'Faculty' ? '/faculty' : '/student-portal']);
   }
 }

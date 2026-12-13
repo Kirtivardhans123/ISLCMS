@@ -27,12 +27,12 @@ exports.changePassword = async (req, res) => {
 
     const user = await User.findOne({
       _id: req.user.id,
-      role: "Student"
+      role: req.user.role
     });
 
     if (!user || user.isActive === false) {
       return res.status(403).json({
-        message: "Student account unavailable"
+        message: "Account unavailable"
       });
     }
 
