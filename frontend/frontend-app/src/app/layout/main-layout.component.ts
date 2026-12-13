@@ -13,7 +13,7 @@ import { AuthService } from '../services/auth.service';
         <div class="logo">
           <div class="logo-icon"></div>
           <div class="logo-text">
-            <h2>Interegrated student life cycle management system</h2>
+            <h2>ISLCMS</h2>
           </div>
         </div>
 
@@ -108,7 +108,7 @@ import { AuthService } from '../services/auth.service';
 
       <main class="main-content">
         <header class="top-bar">
-          <div class="breadcrumb">Interegrated student life cycle management system</div>
+          <div class="breadcrumb">ISLCMS</div>
           <div class="user-info">
             <span class="online-dot"></span>
             <span>Admin Portal</span>

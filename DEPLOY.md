@@ -1,4 +1,4 @@
-# Interegrated student life cycle management system deployment
+# ISLCMS deployment
 
 One Render Node web service hosts Angular and Express. MongoDB runs separately.
 Use the repository root as the service root. The build and start commands are in render.yaml.

@@ -80,7 +80,7 @@ async function start() {
   }
   await mongoose.connect(process.env.MONGO_URI);
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, "0.0.0.0", () => console.log("Interegrated student life cycle management system listening on port", port));
+  app.listen(port, "0.0.0.0", () => console.log("ISLCMS listening on port", port));
 }
 
 if (require.main === module) {

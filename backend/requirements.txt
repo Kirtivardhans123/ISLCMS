@@ -1,5 +1,5 @@
 # =============================================================
-# Interegrated student life cycle management system — Backend Node.js Dependencies
+# ISLCMS — Backend Node.js Dependencies
 # =============================================================
 # This file documents all required npm packages for the backend.
 # To install everything, run:
