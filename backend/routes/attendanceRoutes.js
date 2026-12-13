@@ -8,9 +8,9 @@ const {
 } = require("../controllers/attendanceController");
 
 // POST → mark attendance
-router.post("/", authMiddleware(), markAttendance);
+router.post("/", authMiddleware(["Admin"]), markAttendance);
 
 // GET → attendance of one student
-router.get("/:studentId", authMiddleware(), getAttendanceByStudent);
+router.get("/:studentId", authMiddleware(["Admin"]), getAttendanceByStudent);
 
 module.exports = router;

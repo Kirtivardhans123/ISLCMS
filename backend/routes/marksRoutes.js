@@ -8,9 +8,9 @@ const {
 } = require("../controllers/marksController");
 
 // POST marks
-router.post("/", authMiddleware(), addMarks);
+router.post("/", authMiddleware(["Admin"]), addMarks);
 
 // GET marks by student
-router.get("/:studentId", authMiddleware(), getMarksByStudent);
+router.get("/:studentId", authMiddleware(["Admin"]), getMarksByStudent);
 
 module.exports = router;

@@ -11,8 +11,8 @@ const {
 } = require("../controllers/studentController");
 
 router.post("/", authMiddleware(["Admin"]), createStudent);
-router.get("/", authMiddleware(), getAllStudents);
-router.get("/:id", authMiddleware(), getStudentById);
+router.get("/", authMiddleware(["Admin"]), getAllStudents);
+router.get("/:id", authMiddleware(["Admin"]), getStudentById);
 router.put("/:id", authMiddleware(["Admin"]), updateStudent);
 router.delete("/:id", authMiddleware(["Admin"]), deleteStudent);
   

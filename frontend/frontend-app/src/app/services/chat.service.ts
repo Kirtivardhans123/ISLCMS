@@ -9,10 +9,10 @@ import { AuthService } from './auth.service';
 })
 export class ChatService {
     private socket: Socket;
-    private apiUrl = 'http://localhost:3000/api/chat';
+    private apiUrl = '/api/chat';
 
     constructor(private http: HttpClient, private authService: AuthService) {
-        this.socket = io('http://localhost:3000');
+        this.socket = io();
     }
 
     joinRoom(room: string) {

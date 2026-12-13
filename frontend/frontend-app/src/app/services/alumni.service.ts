@@ -6,7 +6,7 @@ import { AuthService } from './auth.service';
     providedIn: 'root'
 })
 export class AlumniService {
-    private apiUrl = 'http://localhost:3000/api/alumni';
+    private apiUrl = '/api/alumni';
 
     constructor(private http: HttpClient, private authService: AuthService) { }
 

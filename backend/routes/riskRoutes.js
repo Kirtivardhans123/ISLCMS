@@ -4,6 +4,6 @@ const authMiddleware = require("../middleware/authMiddleware");
 
 const { getAtRiskStudents } = require("../controllers/riskController");
 
-router.get("/at-risk", authMiddleware(), getAtRiskStudents);
+router.get("/at-risk", authMiddleware(["Admin"]), getAtRiskStudents);
 
 module.exports = router;

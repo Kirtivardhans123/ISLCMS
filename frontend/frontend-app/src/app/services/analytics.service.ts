@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-const API = 'http://localhost:3000/api/analytics';
+const API = '/api/analytics';
 
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {

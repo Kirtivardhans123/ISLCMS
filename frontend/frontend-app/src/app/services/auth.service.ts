@@ -8,7 +8,7 @@ import { BehaviorSubject, tap } from 'rxjs';
 export class AuthService {
 
   private apiUrl =
-    `${window.location.protocol}//${window.location.hostname}:3000/api/auth`;
+    `/api/auth`;
 
   private userSubject =
     new BehaviorSubject<any>(null);

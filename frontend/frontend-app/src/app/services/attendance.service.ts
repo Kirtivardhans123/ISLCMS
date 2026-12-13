@@ -4,7 +4,7 @@ import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class AttendanceService {
-  private baseUrl = 'http://localhost:3000/api/attendance';
+  private baseUrl = '/api/attendance';
 
   constructor(private http: HttpClient, private authService: AuthService) { }
 

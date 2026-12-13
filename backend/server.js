@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
-const cors = require("cors");
+const path = require("node:path");
 
 // ── Existing Routes ──────────────────────────────────────────────────
 const studentRoutes = require("./routes/studentRoutes");
@@ -30,12 +30,12 @@ const analyticsRoutes = require("./routes/analyticsRoutes");
 const app = express();
 
 // ── Middleware ───────────────────────────────────────────────────────
-app.use(cors());
+app.disable("x-powered-by");
 app.use(express.json());
 
-// ── Health Check ─────────────────────────────────────────────────────
-app.get("/", (req, res) => {
-  res.send("SLCMS Backend 🚀 — All systems operational");
+app.get("/healthz", (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ ready });
 });
 
 // ── Existing API Routes ───────────────────────────────────────────────
@@ -61,15 +61,33 @@ app.use("/api/hostel", hostelRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/analytics", analyticsRoutes);
 
-// ── MongoDB Connection ────────────────────────────────────────────────
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB connected"))
-  .catch(err => console.error("❌ MongoDB error:", err));
+app.use("/api", (req, res) => res.status(404).json({ message: "Unknown API route" }));
 
-// ── Removed Socket.io Chat ────────────────────────────────────────
-
-// ── Start Server ──────────────────────────────────────────────────────
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+const webRoot = path.resolve(__dirname, "../frontend/frontend-app/dist/frontend-app/browser");
+app.use(express.static(webRoot));
+app.get("/{*route}", (req, res, next) => {
+  if (path.extname(req.path) || !req.accepts("html")) return next();
+  res.sendFile(path.join(webRoot, "index.html"));
 });
+
+async function start() {
+  if (!process.env.MONGO_URI || !process.env.JWT_SECRET?.trim()) {
+    throw new Error("MONGO_URI and JWT_SECRET are required");
+  }
+  if (process.env.NODE_ENV === "production") {
+    if (process.env.JWT_SECRET.length < 32) throw new Error("JWT_SECRET needs at least 32 characters");
+    require("node:fs").accessSync(path.join(webRoot, "index.html"));
+  }
+  await mongoose.connect(process.env.MONGO_URI);
+  const port = Number(process.env.PORT || 3000);
+  app.listen(port, "0.0.0.0", () => console.log("SLCMS listening on port", port));
+}
+
+if (require.main === module) {
+  start().catch(error => {
+    console.error("Startup failed:", error instanceof mongoose.Error || error.name.startsWith("Mongo")
+      ? "Check MongoDB connection and network access" : error.message);
+    process.exit(1);
+  });
+}
+module.exports = app;

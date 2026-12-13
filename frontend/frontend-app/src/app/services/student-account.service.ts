@@ -31,7 +31,7 @@ export interface NewStudentAccount {
 export class StudentAccountService {
 
   private apiUrl =
-    `${window.location.protocol}//${window.location.hostname}:3000/api/student-accounts`;
+    `/api/student-accounts`;
 
   constructor(
     private http: HttpClient,

@@ -24,7 +24,7 @@ export interface ExamSchedule {
 export class ExamScheduleService {
 
   private apiUrl =
-    `${window.location.protocol}//${window.location.hostname}:3000/api/exam-schedules`;
+    `/api/exam-schedules`;
 
   constructor(
     private http: HttpClient,

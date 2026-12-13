@@ -89,7 +89,7 @@ export interface AcademicDashboard {
 export class StudentPortalService {
 
   private apiUrl =
-    `${window.location.protocol}//${window.location.hostname}:3000/api/student-portal`;
+    `/api/student-portal`;
 
   constructor(
     private http: HttpClient,

@@ -10,10 +10,10 @@ const {
     deleteAlumni
 } = require("../controllers/alumniController");
 
-router.get("/", authMiddleware(), getAlumni);
-router.get("/:id", authMiddleware(), getAlumniById);
-router.post("/", authMiddleware(), createAlumni);
-router.put("/:id", authMiddleware(), updateAlumni);
-router.delete("/:id", authMiddleware(), deleteAlumni);
+router.get("/", authMiddleware(["Admin"]), getAlumni);
+router.get("/:id", authMiddleware(["Admin"]), getAlumniById);
+router.post("/", authMiddleware(["Admin"]), createAlumni);
+router.put("/:id", authMiddleware(["Admin"]), updateAlumni);
+router.delete("/:id", authMiddleware(["Admin"]), deleteAlumni);
 
 module.exports = router;
