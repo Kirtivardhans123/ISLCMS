@@ -43,6 +43,25 @@ router.patch("/accounts/:id", admin, async (req, res) => {
   res.json({ message: "Account updated." });
 });
 
+router.delete("/accounts/:id", admin, async (req, res) => {
+  const { id } = req.params;
+  const email = req.body?.email;
+  if (!validId(id) || typeof email !== "string" || !email.trim()) return invalid(res);
+
+  if (await Course.exists({ facultyId: id })) {
+    return res.status(409).json({ message: "Reassign or unassign all courses before deleting this account." });
+  }
+
+  // Recheck the account identity and disabled state in the delete itself.
+  const result = await User.deleteOne({
+    _id: id, role: "Faculty", isActive: false, email: email.trim().toLowerCase()
+  });
+  if (result.deletedCount !== 1) {
+    return res.status(409).json({ message: "Check the email and confirm the faculty account is disabled. Refresh and retry." });
+  }
+  res.json({ message: "Faculty account permanently deleted." });
+});
+
 router.put("/assignment/:id", admin, async (req, res) => {
   const { facultyId, roster } = req.body || {};
   if (!validId(req.params.id) || (facultyId !== "" && !validId(facultyId)) ||

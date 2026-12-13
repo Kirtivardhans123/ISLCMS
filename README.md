@@ -25,6 +25,8 @@ The admin sidebar collapses into a menu on screens up to 900 pixels wide. On sma
 
 The faculty register tracks one entry per course, student and day. Its percentages cover entries in that register. The student dashboard also counts legacy admin entries, so avoid recording the same class through both screens. Faculty can read current university and faculty notices for their departments. Administrators can remove an assignment or disable an account to revoke access.
 
+To delete a faculty login permanently, disable it in **Faculty Accounts**, reassign or unassign any courses and save those changes. Select **Delete permanently**, type the account email and select **Confirm deletion**. This preserves student records and past attendance.
+
 ## Screenshots
 
 The sign-in pages are from the live site. The other screenshots show the production build with fictional records to protect student privacy. Select an image to see it at full size.

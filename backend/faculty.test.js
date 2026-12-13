@@ -68,9 +68,35 @@ test("faculty login, scope and register corrections with simulated database", as
   assert.deepEqual(writes[0].filter, writes[1].filter);
   assert.equal(writes[1].status, "Absent");
   assert.equal((await call("session", token)).status, 204);
+  const accountPath = "faculty/accounts/" + teacher;
+  const confirmation = { email: credentials.email };
+  let assigned = false;
+  let deletions = 0;
+  t.mock.method(Course, "exists", async filter => {
+    assert.equal(filter.facultyId, teacher);
+    return assigned;
+  });
+  t.mock.method(User, "deleteOne", async filter => {
+    assert.equal(filter.role, "Faculty");
+    assert.equal(filter.isActive, false);
+    assert.equal(filter._id, teacher);
+    const matches = account.isActive === false && filter.email === account.email;
+    if (matches) deletions++;
+    return { deletedCount: Number(matches) };
+  });
+  assert.equal((await call(accountPath, token, "DELETE", confirmation)).status, 403);
+  assert.equal((await call(accountPath, admin, "DELETE", {})).status, 400);
+  assert.equal((await call(accountPath, admin, "DELETE", confirmation)).status, 409);
   account.isActive = false;
   const disabled = await call("session", token);
   assert.equal(disabled.status, 403);
   assert.equal((await disabled.json()).code, "ACCOUNT_DISABLED");
   assert.equal((await call(path, token, "PUT", entry)).status, 403);
+  assigned = true;
+  assert.equal((await call(accountPath, admin, "DELETE", confirmation)).status, 409);
+  assigned = false;
+  assert.equal((await call(accountPath, admin, "DELETE", { email: "other@example.org" })).status, 409);
+  assert.equal(deletions, 0);
+  assert.equal((await call(accountPath, admin, "DELETE", confirmation)).status, 200);
+  assert.equal(deletions, 1);
 });
