@@ -31,9 +31,9 @@ The sign-in pages are from the live site. The other screenshots show the product
 
 ### Mobile view
 
-| Sign in | Admin dashboard | Navigation menu | Student portal |
-| --- | --- | --- | --- |
-| [![Mobile sign-in form](docs/screenshots/mobile-login.jpg)](docs/screenshots/mobile-login.jpg) | [![Admin summary cards stacked on a phone](docs/screenshots/mobile-dashboard.jpg)](docs/screenshots/mobile-dashboard.jpg) | [![Expanded admin navigation menu](docs/screenshots/mobile-navigation.jpg)](docs/screenshots/mobile-navigation.jpg) | [![Mobile student dashboard showing GPA, fees and attendance](docs/screenshots/mobile-student.jpg)](docs/screenshots/mobile-student.jpg) |
+| Sign in | Admin dashboard | Navigation menu | Student portal | Analytics |
+| --- | --- | --- | --- | --- |
+| [![Mobile sign-in form](docs/screenshots/mobile-login.jpg)](docs/screenshots/mobile-login.jpg) | [![Admin summary cards stacked on a phone](docs/screenshots/mobile-dashboard.jpg)](docs/screenshots/mobile-dashboard.jpg) | [![Expanded admin navigation menu](docs/screenshots/mobile-navigation.jpg)](docs/screenshots/mobile-navigation.jpg) | [![Mobile student dashboard showing GPA, fees and attendance](docs/screenshots/mobile-student.jpg)](docs/screenshots/mobile-student.jpg) | [![Mobile Analytics overview with enrollment, attendance and department chart](docs/screenshots/mobile-analytics.jpg)](docs/screenshots/mobile-analytics.jpg) |
 
 ## How academic indicators work
 
