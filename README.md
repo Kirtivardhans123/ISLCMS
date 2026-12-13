@@ -19,13 +19,21 @@ The admin sidebar collapses into a menu on screens up to 900 pixels wide. On sma
 
 ## Screenshots
 
-The sign-in page is from the live site. The other screenshots show the production build with fictional records to protect student privacy. Select an image to see it at full size.
+The sign-in pages are from the live site. The other screenshots show the production build with fictional records to protect student privacy. Select an image to see it at full size.
+
+### Desktop view
 
 | Sign in | Admin dashboard |
 | --- | --- |
 | [![ISLCMS sign-in page with email and password fields](docs/screenshots/login.jpg)](docs/screenshots/login.jpg) | [![Admin dashboard with enrollment, attendance and students needing attention](docs/screenshots/admin-dashboard.jpg)](docs/screenshots/admin-dashboard.jpg) |
 | **Analytics and insights** | **Student portal** |
 | [![Charts showing department enrollment, risk levels, lifecycle stages and the admissions funnel](docs/screenshots/analytics.jpg)](docs/screenshots/analytics.jpg) | [![Student dashboard with subject attendance, semester grades and pending fees](docs/screenshots/student-portal.jpg)](docs/screenshots/student-portal.jpg) |
+
+### Mobile view
+
+| Sign in | Admin dashboard | Navigation menu | Student portal |
+| --- | --- | --- | --- |
+| [![Mobile sign-in form](docs/screenshots/mobile-login.jpg)](docs/screenshots/mobile-login.jpg) | [![Admin summary cards stacked on a phone](docs/screenshots/mobile-dashboard.jpg)](docs/screenshots/mobile-dashboard.jpg) | [![Expanded admin navigation menu](docs/screenshots/mobile-navigation.jpg)](docs/screenshots/mobile-navigation.jpg) | [![Mobile student dashboard showing GPA, fees and attendance](docs/screenshots/mobile-student.jpg)](docs/screenshots/mobile-student.jpg) |
 
 ## How academic indicators work
 
