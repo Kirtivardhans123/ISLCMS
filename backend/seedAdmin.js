@@ -8,7 +8,7 @@ const seedAdmin = async () => {
         await mongoose.connect(process.env.MONGO_URI);
         console.log("MongoDB connected for seeding admin...");
 
-        const adminEmail = "admin@slcms.com";
+        const adminEmail = "admin@islcms.com";
         const adminPassword = "admin123";
 
         // Check if admin already exists
