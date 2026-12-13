@@ -4,7 +4,7 @@
 
 ISLCMS helps college administrators manage a student's journey from admission to graduation and alumni engagement. Students can sign in to check their own attendance, grades, fees and exam schedules.
 
-[Open the live portal](https://islcms.onrender.com/login) · [Check service health](https://islcms.onrender.com/healthz) · [Deployment guide](DEPLOY.md)
+[Open the live portal](https://islcms.onrender.com/login) · [Screenshots](#screenshots) · [Check service health](https://islcms.onrender.com/healthz) · [Deployment guide](DEPLOY.md)
 
 ## What you can do
 
@@ -17,7 +17,17 @@ ISLCMS helps college administrators manage a student's journey from admission to
 
 The admin sidebar collapses into a menu on screens up to 900 pixels wide. On small screens, swipe inside wide tables to see additional columns.
 
-### How academic indicators work
+## Screenshots
+
+The sign-in page is from the live site. The other screenshots show the production build with fictional records to protect student privacy. Select an image to see it at full size.
+
+| Sign in | Admin dashboard |
+| --- | --- |
+| [![ISLCMS sign-in page with email and password fields](docs/screenshots/login.jpg)](docs/screenshots/login.jpg) | [![Admin dashboard with enrollment, attendance and students needing attention](docs/screenshots/admin-dashboard.jpg)](docs/screenshots/admin-dashboard.jpg) |
+| **Analytics and insights** | **Student portal** |
+| [![Charts showing department enrollment, risk levels, lifecycle stages and the admissions funnel](docs/screenshots/analytics.jpg)](docs/screenshots/analytics.jpg) | [![Student dashboard with subject attendance, semester grades and pending fees](docs/screenshots/student-portal.jpg)](docs/screenshots/student-portal.jpg) |
+
+## How academic indicators work
 
 The [student intelligence service](backend/services/studentIntelligence.js) uses GPA and attendance to assign a risk level from Low to Critical. Attendance below 50% or a GPA below 4.0 triggers Critical risk.
 
