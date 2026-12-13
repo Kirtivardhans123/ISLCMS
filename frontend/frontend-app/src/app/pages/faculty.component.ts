@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -66,6 +66,7 @@ interface Register {
 export class FacultyComponent {
   auth=inject(AuthService);
   router=inject(Router);
+  private readonly view = inject(ChangeDetectorRef);
   http=inject(HttpClient);
   portal?:Portal;
   course?:Course;
@@ -82,7 +83,10 @@ export class FacultyComponent {
       this.date=this.portal.today;
       if(this.portal.courses.length) await this.load(this.portal.courses[0]);
     }catch(e:any){this.message=e.error?.message || 'Unable to load the portal.';}
-    finally{this.busy=false;}
+    finally {
+      this.busy = false;
+      this.view.markForCheck();
+    }
   }
   async load(c:Course){
     this.course=c;
@@ -93,7 +97,10 @@ export class FacultyComponent {
       this.register=await firstValueFrom(this.http.get<Register>('/api/faculty/courses/'+c._id));
       this.recount();
     }catch(e:any){this.message=e.error?.message || 'Could not load the class.';}
-    finally{this.busy=false;}
+    finally {
+      this.busy = false;
+      this.view.markForCheck();
+    }
   }
   recount(){
     this.entries.clear();
@@ -121,6 +128,9 @@ export class FacultyComponent {
       this.recount();
       this.message=studentId+' · '+status+' saved';
     }catch(e:any){this.message=e.error?.message || 'Save failed. Refresh to check attendance.';if(this.auth.isAuthenticated()) window.alert(this.message);}
-    finally{this.busy=false;}
+    finally {
+      this.busy = false;
+      this.view.markForCheck();
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -63,6 +63,7 @@ interface Directory { accounts:Account[]; courses:Course[]; students:Student[] }
   </main>`
 })
 export class FacultyAccountsComponent {
+  private readonly view = inject(ChangeDetectorRef);
   http=inject(HttpClient);
   data:Directory={accounts:[],courses:[],students:[]};
   course:Course|null=null;
@@ -97,6 +98,9 @@ export class FacultyAccountsComponent {
       this.data=await firstValueFrom(this.http.get<Directory>('/api/faculty/manage'));
       if(!method || method==='PUT') this.choose(this.data.courses.find(c=>c._id===this.course?._id)||null);
     }catch(e:any){this.message=e.error?.message || 'Cannot load account data. Please refresh.';}
-    finally{this.busy=false;}
+    finally {
+      this.busy = false;
+      this.view.markForCheck();
+    }
   }
 }
