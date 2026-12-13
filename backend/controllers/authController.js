@@ -113,14 +113,22 @@ exports.loginUser = async (req, res) => {
       });
     }
 
+    const now = Math.floor(Date.now() / 1000);
+    const deadline = user.accessExpiresAt
+      ? Math.floor(user.accessExpiresAt.getTime() / 1000)
+      : now + 86400;
+    if (deadline <= now) {
+      return res.status(403).json({ message: "Temporary access expired" });
+    }
+
     const token = jwt.sign(
       {
+        exp: Math.min(deadline, now + 86400),
         id: user._id,
         role: user.role,
         tokenVersion: user.tokenVersion ?? 0
       },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
+      process.env.JWT_SECRET
     );
 
     return res.status(200).json({

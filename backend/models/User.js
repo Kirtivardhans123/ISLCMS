@@ -37,6 +37,9 @@ const userSchema = new mongoose.Schema({
     default: true
   },
 
+  // Only temporary logins have a deadline. MongoDB removes them asynchronously.
+  accessExpiresAt: { type: Date, expires: 0 },
+
   tokenVersion: {
     type: Number,
     default: 0

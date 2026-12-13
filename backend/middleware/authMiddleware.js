@@ -29,12 +29,17 @@ const authMiddleware = (roles = []) => {
 
     try {
       const user = await User.findById(decoded.id)
-        .select("role isActive studentId tokenVersion");
+        .select("role isActive studentId tokenVersion accessExpiresAt");
 
       if (!user) {
         return res.status(401).json({
           message: "User not found"
         });
+      }
+
+      // Never depend on the timing of MongoDB's TTL cleanup for authorization.
+      if (user.accessExpiresAt && user.accessExpiresAt.getTime() <= Date.now()) {
+        return res.status(401).json({ message: "Temporary access expired" });
       }
 
       if (user.isActive === false) {
