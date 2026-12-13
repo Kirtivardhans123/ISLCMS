@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: slcms
+    name: islcms
     runtime: node
     plan: free
     buildCommand: npm --prefix backend ci --omit=dev && npm --prefix frontend/frontend-app ci --include=dev && npm --prefix frontend/frontend-app run build
