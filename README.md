@@ -23,26 +23,9 @@ The sign-in pages are from the live site. The other screenshots show the product
 
 ### Desktop view
 
-<table>
-  <tr>
-    <th>Sign in</th>
-    <th>Admin dashboard</th>
-    <th>Navigation menu</th>
-  </tr>
-  <tr>
-    <td><a href="docs/screenshots/login.jpg"><img src="docs/screenshots/login.jpg" alt="ISLCMS sign-in page with email and password fields" width="420"></a></td>
-    <td><a href="docs/screenshots/admin-dashboard.jpg"><img src="docs/screenshots/admin-dashboard.jpg" alt="Admin dashboard with enrollment, attendance and students needing attention" width="420"></a></td>
-    <td rowspan="3"><a href="docs/screenshots/desktop-navigation.jpg"><img src="docs/screenshots/desktop-navigation.jpg" alt="Desktop sidebar with all 16 admin links and Logout" width="150"></a></td>
-  </tr>
-  <tr>
-    <th>Analytics and insights</th>
-    <th>Student portal</th>
-  </tr>
-  <tr>
-    <td><a href="docs/screenshots/analytics.jpg"><img src="docs/screenshots/analytics.jpg" alt="Department enrollment, risk levels, lifecycle stages and admissions funnel" width="420"></a></td>
-    <td><a href="docs/screenshots/student-portal.jpg"><img src="docs/screenshots/student-portal.jpg" alt="Student dashboard with attendance, semester grades and pending fees" width="420"></a></td>
-  </tr>
-</table>
+| Sign in | Admin dashboard | Navigation menu | Analytics and insights | Student portal |
+| --- | --- | --- | --- | --- |
+| [![ISLCMS sign-in page with email and password fields](docs/screenshots/login.jpg)](docs/screenshots/login.jpg) | [![Admin dashboard with enrollment, attendance and students needing attention](docs/screenshots/admin-dashboard.jpg)](docs/screenshots/admin-dashboard.jpg) | [![Desktop sidebar with all 16 admin links and Logout](docs/screenshots/desktop-navigation.jpg)](docs/screenshots/desktop-navigation.jpg) | [![Department enrollment, risk levels, lifecycle stages and admissions funnel](docs/screenshots/analytics.jpg)](docs/screenshots/analytics.jpg) | [![Student dashboard with attendance, semester grades and pending fees](docs/screenshots/student-portal.jpg)](docs/screenshots/student-portal.jpg) |
 
 ### Mobile view
 
