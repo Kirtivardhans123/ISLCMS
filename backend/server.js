@@ -58,6 +58,9 @@ app.use("/api/exam-schedules", examScheduleRoutes);
 // ── New Module API Routes ─────────────────────────────────────────────
 app.use("/api/leads", leadRoutes);
 app.use("/api/admissions", admissionRoutes);
+app.get("/api/session", require("./middleware/authMiddleware")(), (req, res) => {
+  res.set("Cache-Control", "no-store").sendStatus(204);
+});
 app.use("/api/faculty", require("./routes/facultyRoutes"));
 app.use("/api/courses", courseRoutes);
 app.use("/api/exams", examRoutes);

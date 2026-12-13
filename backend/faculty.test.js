@@ -67,6 +67,10 @@ test("faculty login, scope and register corrections with simulated database", as
   assert.equal((await call(path, token, "PUT", { ...entry, status: "Absent" })).status, 200);
   assert.deepEqual(writes[0].filter, writes[1].filter);
   assert.equal(writes[1].status, "Absent");
+  assert.equal((await call("session", token)).status, 204);
   account.isActive = false;
+  const disabled = await call("session", token);
+  assert.equal(disabled.status, 403);
+  assert.equal((await disabled.json()).code, "ACCOUNT_DISABLED");
   assert.equal((await call(path, token, "PUT", entry)).status, 403);
 });

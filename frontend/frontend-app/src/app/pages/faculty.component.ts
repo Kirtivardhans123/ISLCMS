@@ -120,7 +120,7 @@ export class FacultyComponent {
       else this.register.records.push({studentId,date,status});
       this.recount();
       this.message=studentId+' · '+status+' saved';
-    }catch(e:any){this.message=e.error?.message || 'Save failed. Refresh to check attendance.';window.alert(this.message);}
+    }catch(e:any){this.message=e.error?.message || 'Save failed. Refresh to check attendance.';if(this.auth.isAuthenticated()) window.alert(this.message);}
     finally{this.busy=false;}
   }
 }

@@ -39,6 +39,7 @@ const authMiddleware = (roles = []) => {
 
       if (user.isActive === false) {
         return res.status(403).json({
+          code: "ACCOUNT_DISABLED",
           message: "Account is deactivated"
         });
       }
